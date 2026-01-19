@@ -23,12 +23,14 @@ export function Layout({ children }: LayoutProps) {
     <div className="min-h-screen bg-background flex flex-col md:flex-row">
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-card border-r border-border h-screen sticky top-0 p-6">
-        <div className="flex items-center gap-3 mb-10 px-2">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/25">
-            <Camera className="text-primary-foreground h-6 w-6" />
+        <Link href="/">
+          <div className="flex items-center gap-3 mb-10 px-2 cursor-pointer group">
+            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/25 transition-transform group-hover:scale-105">
+              <Camera className="text-primary-foreground h-6 w-6" />
+            </div>
+            <span className="font-display font-bold text-2xl tracking-tight">Candid</span>
           </div>
-          <span className="font-display font-bold text-2xl tracking-tight">Candid</span>
-        </div>
+        </Link>
 
         <nav className="flex-1 space-y-2">
           {sidebarItems.map((item) => {
