@@ -4,10 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@shared/routes";
 import { MapPin, Camera, MessageSquare, LogOut } from "lucide-react";
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 
 export default function Home() {
   const { user, logout } = useAuth();
+  const [, setLocation] = useLocation();
 
   const { data: profile } = useQuery({
     queryKey: [api.profiles.get.path],
@@ -64,7 +65,9 @@ export default function Home() {
               <p className="text-sm text-muted-foreground mb-4">
                 Share your location and see available photographers within 5 miles.
               </p>
-              <Button className="w-full">Open Map</Button>
+              <Button asChild className="w-full">
+                <span>Open Map</span>
+              </Button>
             </CardContent>
           </Card>
 
