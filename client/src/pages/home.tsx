@@ -103,7 +103,28 @@ export default function Home() {
             </Card>
           </section>
         )}
+
+        <div className="text-center pt-8 pb-12">
+          <p className="text-lg font-medium italic text-muted-foreground">
+            "photos wherever you are!"
+          </p>
+        </div>
       </main>
+
+      <footer className="fixed bottom-0 left-0 right-0 p-4 flex justify-between items-center bg-background/80 backdrop-blur-sm pointer-events-none">
+        <div className="flex items-center gap-2 pointer-events-auto">
+          <Camera className="w-5 h-5 text-primary" />
+          <span className="font-bold text-sm">SnapSpot</span>
+        </div>
+        <Button 
+          variant="outline" 
+          size="sm" 
+          className="pointer-events-auto shadow-sm"
+          onClick={() => window.location.href = "mailto:support@snapspot.com"}
+        >
+          Contact Support
+        </Button>
+      </footer>
     </div>
   );
 }
