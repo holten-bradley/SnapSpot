@@ -6,38 +6,37 @@
 @tailwind utilities;
 
 :root {
-  /* Vibrant, modern palette: Electric Violet, Tropical Teal, Sunshine Yellow */
-  --background: 260 40% 98%;
-  --foreground: 260 60% 5%;
+  /* Elegant, premium palette: Deep Midnight Blue, Soft Gold, Clean White */
+  --background: 220 30% 98%;
+  --foreground: 224 71% 4%;
 
   --card: 0 0% 100%;
-  --card-foreground: 260 60% 5%;
+  --card-foreground: 224 71% 4%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 260 60% 5%;
+  --popover-foreground: 224 71% 4%;
 
-  /* Electric Violet Primary */
-  --primary: 262 83% 58%;
+  /* Midnight Blue Primary */
+  --primary: 224 64% 16%;
   --primary-foreground: 210 40% 98%;
 
-  /* Soft Lavender Secondary */
-  --secondary: 262 30% 92%;
-  --secondary-foreground: 262 60% 20%;
+  /* Soft Gold/Sand Secondary */
+  --secondary: 38 40% 94%;
+  --secondary-foreground: 38 30% 20%;
 
-  --muted: 260 14% 94%;
-  --muted-foreground: 260 8% 40%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 8% 46%;
 
-  /* Tropical Teal Accent */
-  --accent: 174 75% 46%;
-  --accent-foreground: 210 40% 98%;
+  /* Vibrant Accent for Actions */
+  --accent: 38 92% 50%;
+  --accent-foreground: 224 71% 4%;
 
-  /* Bright Coral Destructive */
   --destructive: 0 84% 60%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 260 13% 90%;
-  --input: 260 13% 90%;
-  --ring: 262 83% 58%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 224 64% 16%;
 
   --radius: 0.75rem;
 
@@ -46,33 +45,33 @@
 }
 
 .dark {
-  --background: 260 40% 4%;
-  --foreground: 260 20% 98%;
+  --background: 224 71% 4%;
+  --foreground: 210 40% 98%;
 
-  --card: 260 40% 6%;
-  --card-foreground: 260 20% 98%;
+  --card: 224 71% 6%;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 260 40% 6%;
-  --popover-foreground: 260 20% 98%;
+  --popover: 224 71% 6%;
+  --popover-foreground: 210 40% 98%;
 
-  --primary: 262 83% 65%;
-  --primary-foreground: 260 40% 4%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
 
-  --secondary: 262 30% 15%;
-  --secondary-foreground: 262 20% 90%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 260 20% 12%;
-  --muted-foreground: 260 10% 65%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
 
-  --accent: 174 75% 46%;
+  --accent: 217.2 32.6% 17.5%;
   --accent-foreground: 210 40% 98%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 260 20% 15%;
-  --input: 260 20% 15%;
-  --ring: 262 83% 65%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
 }
 
 @layer base {
