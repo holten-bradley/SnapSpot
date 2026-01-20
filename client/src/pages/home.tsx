@@ -1,0 +1,106 @@
+import { useAuth } from "@/hooks/use-auth";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@shared/routes";
+import { MapPin, Camera, MessageSquare, LogOut } from "lucide-react";
+import { Link } from "wouter";
+
+export default function Home() {
+  const { user, logout } = useAuth();
+
+  const { data: profile } = useQuery({
+    queryKey: [api.profiles.get.path],
+  });
+
+  if (!user) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
+        <div className="max-w-md w-full space-y-8 text-center">
+          <div className="flex justify-center">
+            <div className="p-4 bg-primary/10 rounded-full">
+              <Camera className="w-12 h-12 text-primary" />
+            </div>
+          </div>
+          <h1 className="text-4xl font-bold tracking-tight">SnapSpot</h1>
+          <p className="text-muted-foreground text-lg">
+            Find a professional photographer nearby for candid shots, instantly.
+          </p>
+          <Button asChild size="lg" className="w-full">
+            <a href="/api/login">Login to Get Started</a>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background pb-20 md:pb-0">
+      <header className="flex items-center justify-between p-4 border-b bg-card sticky top-0 z-50">
+        <div className="flex items-center gap-2">
+          <Camera className="w-6 h-6 text-primary" />
+          <span className="font-bold text-xl">SnapSpot</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-muted-foreground hidden sm:inline">
+            {user.firstName || user.email}
+          </span>
+          <Button variant="ghost" size="icon" onClick={() => logout()}>
+            <LogOut className="w-5 h-5" />
+          </Button>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto p-4 space-y-6">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Card className="hover-elevate cursor-pointer">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-primary" />
+                Find Photographer
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">
+                Share your location and see available photographers within 5 miles.
+              </p>
+              <Button className="w-full">Open Map</Button>
+            </CardContent>
+          </Card>
+
+          <Card className="hover-elevate cursor-pointer">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MessageSquare className="w-5 h-5 text-primary" />
+                Active Requests
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">
+                View your current requests and chat with photographers.
+              </p>
+              <Button variant="outline" className="w-full">View Activity</Button>
+            </CardContent>
+          </Card>
+        </section>
+
+        {profile?.role === 'photographer' && (
+          <section>
+            <Card className="border-primary/20 bg-primary/5">
+              <CardHeader>
+                <CardTitle>Photographer Dashboard</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm mb-4">You are currently set as a photographer. Ready to take some photos?</p>
+                <div className="flex items-center gap-4">
+                  <Button variant="default">Go Online</Button>
+                  <Button variant="ghost">Settings</Button>
+                </div>
+              </CardContent>
+            </Card>
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}
