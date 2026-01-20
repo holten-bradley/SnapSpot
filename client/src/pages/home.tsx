@@ -30,6 +30,15 @@ export default function Home() {
           <Button asChild size="lg" className="w-full">
             <a href="/api/login">Login to Get Started</a>
           </Button>
+          <div className="pt-2">
+            <a 
+              href="/api/login?role=photographer" 
+              className="text-xs text-muted-foreground hover:text-primary transition-colors underline underline-offset-4"
+              data-testid="link-photographer-login"
+            >
+              Are you a photographer? Login here
+            </a>
+          </div>
         </div>
       </div>
     );
