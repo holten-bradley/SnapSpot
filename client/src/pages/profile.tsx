@@ -7,6 +7,7 @@ import { User, Camera, Star, Grid, ChevronLeft, Loader2, Settings } from "lucide
 import { useLocation } from "wouter";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function ProfilePage() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
@@ -113,16 +114,51 @@ export default function ProfilePage() {
             </section>
           </div>
         ) : (
-          <section className="space-y-4">
-            <h3 className="text-lg font-bold flex items-center gap-2">
-              <Camera className="w-5 h-5 text-primary" />
-              Recent Photos
-            </h3>
-            <div className="bg-muted/30 rounded-lg p-12 text-center space-y-3 border-2 border-dashed">
-              <Camera className="w-8 h-8 text-muted-foreground mx-auto" />
-              <p className="text-muted-foreground text-sm">Your photos from completed requests will appear here.</p>
-            </div>
-          </section>
+          <Tabs defaultValue="photos" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="photos">Recent Photos</TabsTrigger>
+              <TabsTrigger value="photographers">Photographers</TabsTrigger>
+            </TabsList>
+            <TabsContent value="photos" className="space-y-4 pt-4">
+              <h3 className="text-lg font-bold flex items-center gap-2">
+                <Camera className="w-5 h-5 text-primary" />
+                Recent Photos
+              </h3>
+              <div className="bg-muted/30 rounded-lg p-12 text-center space-y-3 border-2 border-dashed">
+                <Camera className="w-8 h-8 text-muted-foreground mx-auto" />
+                <p className="text-muted-foreground text-sm">Your photos from completed requests will appear here.</p>
+              </div>
+            </TabsContent>
+            <TabsContent value="photographers" className="space-y-4 pt-4">
+              <h3 className="text-lg font-bold flex items-center gap-2">
+                <User className="w-5 h-5 text-primary" />
+                Photographer Profiles
+              </h3>
+              <div className="space-y-4">
+                {[1, 2, 3].map((i) => (
+                  <Card key={i} className="hover-elevate cursor-pointer">
+                    <CardContent className="p-4">
+                      <div className="flex items-center gap-4">
+                        <Avatar className="w-12 h-12">
+                          <AvatarFallback>P{i}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <div className="flex justify-between items-start">
+                            <h4 className="font-bold">Photographer Name {i}</h4>
+                            <div className="flex items-center gap-1">
+                              <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                              <span className="text-xs font-medium">4.8</span>
+                            </div>
+                          </div>
+                          <p className="text-sm text-muted-foreground line-clamp-1 italic">"Excellent work, highly recommend for any candid shots!"</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+          </Tabs>
         )}
       </main>
     </div>
