@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import MapPage from "@/pages/map";
 import RequestsPage from "@/pages/requests";
 import ChatPage from "@/pages/chat";
+import ProfilePage from "@/pages/profile";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/map" component={MapPage}/>
       <Route path="/requests" component={RequestsPage}/>
       <Route path="/chat/:requestId" component={ChatPage}/>
+      <Route path="/profile" component={ProfilePage}/>
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>

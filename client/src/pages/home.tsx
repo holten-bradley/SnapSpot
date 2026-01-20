@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@shared/routes";
-import { MapPin, Camera, MessageSquare, LogOut } from "lucide-react";
+import { MapPin, Camera, MessageSquare, LogOut, User } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function Home() {
@@ -83,6 +83,21 @@ export default function Home() {
                 View your current requests and chat with photographers.
               </p>
               <Button variant="outline" className="w-full">View Activity</Button>
+            </CardContent>
+          </Card>
+
+          <Card className="hover-elevate cursor-pointer md:col-span-2" onClick={() => setLocation("/profile")}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <User className="w-5 h-5 text-primary" />
+                My Profile
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">
+                Update your portfolio, view reviews, and manage your account settings.
+              </p>
+              <Button variant="outline" className="w-full">Go to Profile</Button>
             </CardContent>
           </Card>
         </section>
