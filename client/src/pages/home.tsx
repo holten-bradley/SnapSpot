@@ -53,7 +53,7 @@ export default function Home() {
 
       <main className="max-w-4xl mx-auto p-4 space-y-6">
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card className="hover-elevate cursor-pointer">
+          <Card className="hover-elevate cursor-pointer" onClick={() => setLocation("/map")}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-primary" />
