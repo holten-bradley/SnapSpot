@@ -43,29 +43,10 @@ export default function MapPage() {
       setLocation("/");
       return;
     }
-
-    const getLocation = () => {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          setCoords([pos.coords.latitude, pos.coords.longitude]);
-        },
-        (err) => {
-          console.error("Geolocation error:", err);
-          // Default to a fallback location (e.g., SF) if user denies
-          setCoords([37.7749, -122.4194]);
-          toast({
-            title: "Location Access Denied",
-            description: "Using default location. Please enable GPS for better results.",
-            variant: "destructive",
-          });
-        }
-      );
-    };
-
-    // Delay slightly to ensure page transition completes smoothly
-    const timeoutId = setTimeout(getLocation, 100);
-    return () => clearTimeout(timeoutId);
-  }, [authLoading, isAuthenticated, setLocation, toast]);
+    
+    // Set a static fallback location for UI testing/look
+    setCoords([37.7749, -122.4194]);
+  }, [authLoading, isAuthenticated, setLocation]);
 
   const requestMutation = useMutation({
     mutationFn: async (data: { lat: number, lng: number }) => {
