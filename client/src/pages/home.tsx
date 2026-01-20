@@ -14,6 +14,8 @@ export default function Home() {
     queryKey: [api.profiles.get.path],
   });
 
+  const isPhotographer = profile?.role === 'photographer';
+
   if (!user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
@@ -40,6 +42,69 @@ export default function Home() {
             </a>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  if (isPhotographer) {
+    return (
+      <div className="min-h-screen bg-background pb-20 md:pb-0">
+        <header className="flex items-center justify-between p-4 border-b bg-card sticky top-0 z-50">
+          <div className="flex items-center gap-2">
+            <Camera className="w-6 h-6 text-primary" />
+            <span className="font-bold text-xl">SnapSpot Pro</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground hidden sm:inline">
+              {user.firstName || user.email}
+            </span>
+            <Button variant="ghost" size="icon" onClick={() => logout()}>
+              <LogOut className="w-5 h-5" />
+            </Button>
+          </div>
+        </header>
+
+        <main className="max-w-4xl mx-auto p-4 space-y-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Card className="hover-elevate cursor-pointer border-primary/20 bg-primary/5" onClick={() => setLocation("/requests")}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-primary" />
+                  See Requests
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">
+                  View and manage incoming photography requests from nearby clients.
+                </p>
+                <Button className="w-full">View Requests</Button>
+              </CardContent>
+            </Card>
+
+            <Card className="hover-elevate cursor-pointer" onClick={() => setLocation("/profile")}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <User className="w-5 h-5 text-primary" />
+                  My Profile
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Manage your portfolio, bio, and view client reviews.
+                </p>
+                <Button variant="outline" className="w-full">Edit Profile</Button>
+              </CardContent>
+            </Card>
+          </section>
+
+          <section className="bg-muted/30 rounded-lg p-8 text-center space-y-4">
+            <h3 className="font-semibold">Quick Status</h3>
+            <div className="flex justify-center gap-4">
+              <Button variant="default">Go Online</Button>
+              <Button variant="outline">Settings</Button>
+            </div>
+          </section>
+        </main>
       </div>
     );
   }
@@ -110,23 +175,6 @@ export default function Home() {
             </CardContent>
           </Card>
         </section>
-
-        {profile?.role === 'photographer' && (
-          <section>
-            <Card className="border-primary/20 bg-primary/5">
-              <CardHeader>
-                <CardTitle>Photographer Dashboard</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm mb-4">You are currently set as a photographer. Ready to take some photos?</p>
-                <div className="flex items-center gap-4">
-                  <Button variant="default">Go Online</Button>
-                  <Button variant="ghost">Settings</Button>
-                </div>
-              </CardContent>
-            </Card>
-          </section>
-        )}
 
         <div className="text-center pt-8 pb-12">
           <p className="text-2xl font-bold tracking-tighter uppercase text-foreground">
