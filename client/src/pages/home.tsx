@@ -105,8 +105,8 @@ export default function Home() {
         )}
 
         <div className="text-center pt-8 pb-12">
-          <p className="text-lg font-medium italic text-muted-foreground">
-            "photos wherever you are!"
+          <p className="text-lg font-medium italic text-muted-foreground uppercase tracking-wide">
+            "Photos wherever you are!"
           </p>
         </div>
       </main>
