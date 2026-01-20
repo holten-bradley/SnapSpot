@@ -71,7 +71,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card className="hover-elevate cursor-pointer">
+          <Card className="hover-elevate cursor-pointer" onClick={() => setLocation("/requests")}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-primary" />
