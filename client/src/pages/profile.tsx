@@ -8,6 +8,14 @@ import { useLocation } from "wouter";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export default function ProfilePage() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
@@ -136,25 +144,60 @@ export default function ProfilePage() {
               </h3>
               <div className="space-y-4">
                 {[1, 2, 3].map((i) => (
-                  <Card key={i} className="hover-elevate cursor-pointer">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-4">
-                        <Avatar className="w-12 h-12">
-                          <AvatarFallback>P{i}</AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1">
-                          <div className="flex justify-between items-start">
-                            <h4 className="font-bold">Photographer Name {i}</h4>
-                            <div className="flex items-center gap-1">
-                              <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                              <span className="text-xs font-medium">4.8</span>
+                  <Dialog key={i}>
+                    <DialogTrigger asChild>
+                      <Card className="hover-elevate cursor-pointer">
+                        <CardContent className="p-4">
+                          <div className="flex items-center gap-4">
+                            <Avatar className="w-12 h-12">
+                              <AvatarFallback>P{i}</AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                              <div className="flex justify-between items-start">
+                                <h4 className="font-bold">Photographer Name {i}</h4>
+                                <div className="flex items-center gap-1">
+                                  <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                                  <span className="text-xs font-medium">4.8</span>
+                                </div>
+                              </div>
+                              <p className="text-sm text-muted-foreground line-clamp-1 italic">"Excellent work, highly recommend for any candid shots!"</p>
                             </div>
                           </div>
-                          <p className="text-sm text-muted-foreground line-clamp-1 italic">"Excellent work, highly recommend for any candid shots!"</p>
-                        </div>
+                        </CardContent>
+                      </Card>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-md">
+                      <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2">
+                          <Avatar className="w-8 h-8">
+                            <AvatarFallback>P{i}</AvatarFallback>
+                          </Avatar>
+                          Photographer Name {i} - Reviews
+                        </DialogTitle>
+                        <DialogDescription>
+                          Detailed reviews from past clients.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="space-y-4 py-4 max-h-[60vh] overflow-y-auto pr-2">
+                        {[1, 2, 3].map((r) => (
+                          <div key={r} className="space-y-2 border-b pb-4 last:border-0">
+                            <div className="flex justify-between items-center">
+                              <span className="font-semibold text-sm">Client {r}</span>
+                              <div className="flex gap-0.5">
+                                {[1, 2, 3, 4, 5].map((s) => (
+                                  <Star key={s} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                                ))}
+                              </div>
+                            </div>
+                            <p className="text-sm text-muted-foreground leading-relaxed">
+                              "The experience with this photographer was absolutely fantastic! They arrived on time, had great equipment, and really knew how to capture the perfect natural lighting. The results exceeded my expectations, especially the candid shots which felt so authentic and vibrant."
+                            </p>
+                            <span className="text-[10px] text-muted-foreground block text-right italic">January {10 + r}, 2026</span>
+                          </div>
+                        ))}
                       </div>
-                    </CardContent>
-                  </Card>
+                    </DialogContent>
+                  </Dialog>
                 ))}
               </div>
             </TabsContent>
