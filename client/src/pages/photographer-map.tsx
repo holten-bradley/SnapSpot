@@ -10,6 +10,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useToast } from "@/hooks/use-toast";
+import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 
 // Fix leaflet default icon issue
@@ -78,7 +79,7 @@ export default function PhotographerMapPage() {
     );
   }
 
-  const pendingRequests = requests?.filter((r: any) => r.status === 'pending') || [];
+  const pendingRequests = Array.isArray(requests) ? requests.filter((r: any) => r.status === 'pending') : [];
 
   return (
     <div className="flex flex-col h-screen bg-background">
