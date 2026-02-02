@@ -66,7 +66,7 @@ export default function Home() {
 
         <main className="max-w-4xl mx-auto p-4 space-y-6">
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Card className="hover-elevate cursor-pointer border-primary/20 bg-primary/5" onClick={() => setLocation("/requests")}>
+            <Card className="hover-elevate cursor-pointer border-primary/20 bg-primary/5" onClick={() => setLocation("/photographer-map")}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MessageSquare className="w-5 h-5 text-primary" />

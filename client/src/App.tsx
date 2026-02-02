@@ -9,12 +9,14 @@ import MapPage from "@/pages/map";
 import RequestsPage from "@/pages/requests";
 import ChatPage from "@/pages/chat";
 import ProfilePage from "@/pages/profile";
+import PhotographerMapPage from "@/pages/photographer-map";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home}/>
       <Route path="/map" component={MapPage}/>
+      <Route path="/photographer-map" component={PhotographerMapPage}/>
       <Route path="/requests" component={RequestsPage}/>
       <Route path="/chat/:requestId" component={ChatPage}/>
       <Route path="/profile" component={ProfilePage}/>
