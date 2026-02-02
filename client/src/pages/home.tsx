@@ -1,20 +1,32 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useQuery } from "@tanstack/react-query";
-import { api } from "@shared/routes";
-import { MapPin, Camera, MessageSquare, LogOut, User } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { api, apiRequest } from "@/lib/queryClient";
+import { MapPin, Camera, MessageSquare, LogOut, User, Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function Home() {
   const { user, logout } = useAuth();
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
 
   const { data: profile } = useQuery({
     queryKey: [api.profiles.get.path],
   });
 
+  const toggleOnlineMutation = useMutation({
+    mutationFn: async (isAvailable: boolean) => {
+      const res = await apiRequest("PATCH", "/api/profile", { isAvailable });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.profiles.get.path] });
+    },
+  });
+
   const isPhotographer = profile?.role === 'photographer';
+  const isOnline = profile?.isAvailable;
 
   if (!user) {
     return (
@@ -100,7 +112,17 @@ export default function Home() {
           <section className="bg-muted/30 rounded-lg p-8 text-center space-y-4">
             <h3 className="font-semibold">Quick Status</h3>
             <div className="flex justify-center gap-4">
-              <Button variant="default">Go Online</Button>
+              <Button 
+                variant={isOnline ? "default" : "destructive"}
+                className={isOnline ? "bg-green-600 hover:bg-green-700" : "bg-red-600 hover:bg-red-700"}
+                onClick={() => toggleOnlineMutation.mutate(!isOnline)}
+                disabled={toggleOnlineMutation.isPending}
+              >
+                {toggleOnlineMutation.isPending ? (
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                ) : null}
+                {isOnline ? "Go Offline" : "Go Online"}
+              </Button>
               <Button variant="outline">Settings</Button>
             </div>
           </section>
