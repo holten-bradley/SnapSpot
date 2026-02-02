@@ -24,6 +24,21 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         res.json(profile);
     });
 
+    app.patch(api.profiles.update.path, isAuthenticated, async (req: any, res) => {
+        const userId = req.user.claims.sub;
+        try {
+            const updates = api.profiles.update.input.partial().parse(req.body);
+            const profile = await storage.updateProfile(userId, updates);
+            res.json(profile);
+        } catch (err) {
+            if (err instanceof z.ZodError) {
+                res.status(400).json({ message: err.errors[0].message });
+            } else {
+                res.status(500).json({ message: "Internal server error" });
+            }
+        }
+    });
+
     app.put(api.profiles.update.path, isAuthenticated, async (req: any, res) => {
         const userId = req.user.claims.sub;
         try {
