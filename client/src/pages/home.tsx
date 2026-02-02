@@ -2,7 +2,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, apiRequest } from "@/lib/queryClient";
+import { apiRequest } from "@/lib/queryClient";
+import { api } from "@shared/routes";
 import { MapPin, Camera, MessageSquare, LogOut, User, Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
 
@@ -11,7 +12,7 @@ export default function Home() {
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
 
-  const { data: profile } = useQuery({
+  const { data: profile } = useQuery<any>({
     queryKey: [api.profiles.get.path],
   });
 
